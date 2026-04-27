@@ -1,0 +1,54 @@
+/* Manteniendo el CSS anterior y agregando Modales y Personajes */
+:host { display: block; font-family: 'Inter', sans-serif; color: #e4e4e7; background-color: #09090b; min-height: 100vh; }
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+/* Header & Cards (Resumen del código anterior) */
+.header-banner { text-align: center; margin-bottom: 3rem; padding: 2.5rem; background: linear-gradient(135deg, #18181b 0%, #09090b 100%); border-radius: 12px; border: 1px solid #27272a; }
+.header-banner h1 { margin: 0; font-size: 2.5rem; background: -webkit-linear-gradient(45deg, #4ade80, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.search-input { width: 100%; max-width: 500px; padding: 1rem; border-radius: 50px; background-color: #09090b; border: 1px solid #3f3f46; color: #fafafa; margin-top: 1.5rem; outline: none; }
+.search-input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+
+.grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; transition: opacity 0.3s; }
+.opacity-50 { opacity: 0.5; pointer-events: none; }
+.episode-card { background-color: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 1.5rem; transition: transform 0.2s; cursor: pointer; }
+.episode-card:hover { transform: translateY(-5px); border-color: #4ade80; }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+.title-group h2 { margin: 0; font-size: 1.25rem; color: #fafafa; }
+.season-badge { color: #4ade80; font-size: 0.85rem; font-weight: 600; }
+.code-badge { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.75rem; }
+
+.skeleton-card { background-color: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 1.5rem; height: 140px; }
+.skeleton-title, .skeleton-text { background: linear-gradient(90deg, #27272a 25%, #3f3f46 50%, #27272a 75%); background-size: 200% 100%; animation: skeleton-loading 1.5s infinite; border-radius: 4px; }
+.skeleton-title { height: 24px; width: 70%; margin-bottom: 1rem; }
+.skeleton-text { height: 16px; width: 50%; }
+@keyframes skeleton-loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.pagination-controls { display: flex; justify-content: center; gap: 1.5rem; }
+.pagination-controls button { background-color: #27272a; color: #fafafa; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; }
+.pagination-controls button:hover:not([disabled]) { background-color: #3b82f6; }
+
+/* MODAL STYLES */
+.modal-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.z-top { z-index: 1050; }
+.modal-content { background-color: #18181b; border: 1px solid #3f3f46; border-radius: 16px; padding: 2rem; width: 90%; max-width: 900px; max-height: 85vh; overflow-y: auto; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+.small-modal { max-width: 400px; }
+.close-btn { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: #a1a1aa; font-size: 1.5rem; cursor: pointer; transition: color 0.2s; }
+.close-btn:hover { color: #f87171; }
+.modal-subtitle { color: #a1a1aa; margin-bottom: 1.5rem; }
+
+/* CHARACTERS GRID */
+.characters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.character-card { background-color: #09090b; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.character-card img { width: 100%; height: 200px; object-fit: cover; }
+.char-info { padding: 1rem; display: flex; flex-direction: column; flex-grow: 1; }
+.char-info h3 { margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #fafafa; }
+.char-info p { margin: 0 0 1rem 0; font-size: 0.85rem; color: #a1a1aa; }
+.btn-location { margin-top: auto; background-color: rgba(74, 222, 128, 0.1); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.2); padding: 0.5rem; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+.btn-location:hover { background-color: rgba(74, 222, 128, 0.2); transform: scale(1.02); }
+
+.location-details p { margin: 0.75rem 0; color: #d4d4d8; font-size: 1.1rem; }
+.location-details strong { color: #3b82f6; }
+
+.loader-container { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 200px; }
+.spinner { width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.1); border-top-color: #3b82f6; border-radius: 50%; animation: spin 1s infinite; margin-bottom: 1rem; }
+@keyframes spin { to { transform: rotate(360deg); } }

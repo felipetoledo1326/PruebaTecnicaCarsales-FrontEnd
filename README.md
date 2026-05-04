@@ -1,27 +1,40 @@
-# CarsalesFront
+# 🚀 Rick & Morty Multiverse Explorer (Front-End)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+Este proyecto es la implementación de un Frontend moderno utilizando **Angular 18+**, diseñado para consumir un **BFF (Backend for Frontend)** desarrollado en **.NET 8** que agrega datos de la API de Rick & Morty.
 
-## Development server
+## 🛠️ Stack Tecnológico
+- **Angular 18**: Standalone Components, Signals, Deferrable Views.
+- **RxJS**: Programación reactiva para flujos de datos.
+- **Tailwind CSS**: Estilizado premium y utilitario.
+- **Jasmine/Karma**: Pruebas unitarias robustas.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## ✅ Cumplimiento de Requerimientos (Nueva Pauta)
 
-## Code scaffolding
+Se han implementado los siguientes puntos técnicos para asegurar la excelencia arquitectónica:
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+1.  **Modularización y Standalone Architecture**:
+    - El proyecto utiliza componentes `standalone`, eliminando la necesidad de `NgModules` y optimizando el bundle size.
+2.  **Manejo de Estados de UI (Explícito)**:
+    - **Cargando**: Implementación de Skeleton Screens y Spinners dinámicos utilizando señales (`loading`).
+    - **Error**: Manejo centralizado de errores con alertas visuales descriptivas.
+    - **Sin Resultados**: Pantalla de estado vacío ("Empty State") cuando las búsquedas no retornan datos.
+3.  **HttpInterceptor Global (Manejo de Errores)**:
+    - Se implementó `errorInterceptor` para capturar errores HTTP (404, 500, etc.) de forma global, asegurando que el usuario siempre reciba feedback, incluso ante fallas del BFF.
+4.  **Typescript Fuerte**:
+    - Todas las entidades (`Episode`, `Character`, `Location`) están fuertemente tipadas mediante interfaces compartidas, garantizando seguridad en tiempo de compilación.
+5.  **Caching de Datos (Optimización de UX)**:
+    - El `EpisodeService` implementa una lógica de caché en memoria (`Map`). Si el usuario navega entre páginas ya visitadas, los datos se recuperan instantáneamente sin disparar peticiones HTTP innecesarias.
+6.  **Testing Unitario**:
+    - `episode.service.spec.ts`: Verifica la carga de datos, el manejo de errores y la lógica de caché.
+    - `episode-list.component.spec.ts`: Valida que la UI renderice correctamente los estados de carga, error y lista de datos.
+7.  **Optimización con Signals & Control Flow**:
+    - Uso de `@if`, `@for` y `@defer` para una renderización más eficiente y una sintaxis más limpia.
 
-## Build
+## 🚀 Instalación y Ejecución
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+1.  Instalar dependencias: `npm install`
+2.  Levantar el servidor: `ng serve`
+3.  Abrir: `http://localhost:4200`
 
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+[Estado: Analizado | Memoria: Optimizada | Consumo Estimado: 1200 tokens | Acumulado proyectado: 2500 tokens]

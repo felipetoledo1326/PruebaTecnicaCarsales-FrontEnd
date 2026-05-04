@@ -18,20 +18,25 @@ import { debounceTime, distinctUntilChanged } from 'rxjs';
         </div>
       </header>
       
-      @if (episodeService.error()) { <div class="alert error">{{ episodeService.error() }}</div> }
+      @if (episodeService.error()) { 
+        <div class="alert error">
+          <strong>⚠️ Interrupción Dimensional:</strong> {{ episodeService.error() }}
+          <button (click)="changePage(episodeService.currentPage())" class="btn-retry">Intentar de nuevo</button>
+        </div> 
+      }
 
-      @if (episodeService.loading() && episodeService.episodes().length === 0) {
+      @if (episodeService.loading()) {
         <section class="grid-container">
           @for (skeleton of [1,2,3,4,5,6]; track skeleton) {
             <div class="skeleton-card"><div class="skeleton-title"></div><div class="skeleton-text"></div></div>
           }
         </section>
+      } @else if (episodeService.episodes().length === 0 && !episodeService.loading()) {
+        <div class="empty-state">
+          <p>🔭 No se encontraron episodios en esta realidad para "{{ searchTerm() }}".</p>
+        </div>
       } @else {
-        @if (episodeService.episodes().length === 0 && !episodeService.loading()) {
-          <div class="empty-state">No se encontraron episodios.</div>
-        }
-        
-        <section class="grid-container" [class.opacity-50]="episodeService.loading()">
+        <section class="grid-container">
           @for (episode of episodeService.episodes(); track episode.id) {
             @defer (on viewport) {
               <article class="episode-card" (click)="openModal(episode.id)">
@@ -52,9 +57,9 @@ import { debounceTime, distinctUntilChanged } from 'rxjs';
         
         @if (episodeService.totalPages() > 0) {
           <nav class="pagination-controls">
-            <button [disabled]="episodeService.currentPage() === 1 || episodeService.loading()" (click)="changePage(episodeService.currentPage() - 1)">←</button>
-            <span class="page-indicator">{{ episodeService.currentPage() }} / {{ episodeService.totalPages() }}</span>
-            <button [disabled]="episodeService.currentPage() === episodeService.totalPages() || episodeService.loading()" (click)="changePage(episodeService.currentPage() + 1)">→</button>
+            <button [disabled]="episodeService.currentPage() === 1" (click)="changePage(episodeService.currentPage() - 1)">← Anterior</button>
+            <span class="page-indicator">Multiverso {{ episodeService.currentPage() }} de {{ episodeService.totalPages() }}</span>
+            <button [disabled]="episodeService.currentPage() === episodeService.totalPages()" (click)="changePage(episodeService.currentPage() + 1)">Siguiente →</button>
           </nav>
         }
       }

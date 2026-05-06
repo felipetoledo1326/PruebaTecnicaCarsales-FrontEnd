@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { EpisodeListComponent } from './episode-list.component';
-import { EpisodeService } from '../services/episode.service';
+import { EpisodeService, Episode } from '../services/episode.service';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { of } from 'rxjs';
 import { signal } from '@angular/core';
@@ -8,16 +8,29 @@ import { signal } from '@angular/core';
 describe('EpisodeListComponent', () => {
   let component: EpisodeListComponent;
   let fixture: ComponentFixture<EpisodeListComponent>;
-  let episodeServiceMock: any;
+  
+  // Definimos un tipo para el mock que coincida con lo que el componente espera
+  let episodeServiceMock: {
+    episodes: ReturnType<typeof signal<Episode[]>>;
+    loading: ReturnType<typeof signal<boolean>>;
+    error: ReturnType<typeof signal<string | null>>;
+    currentPage: ReturnType<typeof signal<number>>;
+    totalPages: ReturnType<typeof signal<number>>;
+    loadEpisodes: jasmine.Spy;
+    getEpisodeDetails: jasmine.Spy;
+    getLocationDetails: jasmine.Spy;
+  };
 
   beforeEach(async () => {
     episodeServiceMock = {
-      episodes: signal([]),
-      loading: signal(false),
-      error: signal(null),
-      currentPage: signal(1),
-      totalPages: signal(0),
-      loadEpisodes: jasmine.createSpy('loadEpisodes')
+      episodes: signal<Episode[]>([]),
+      loading: signal<boolean>(false),
+      error: signal<string | null>(null),
+      currentPage: signal<number>(1),
+      totalPages: signal<number>(0),
+      loadEpisodes: jasmine.createSpy('loadEpisodes'),
+      getEpisodeDetails: jasmine.createSpy('getEpisodeDetails').and.returnValue(of({})),
+      getLocationDetails: jasmine.createSpy('getLocationDetails').and.returnValue(of({}))
     };
 
     await TestBed.configureTestingModule({

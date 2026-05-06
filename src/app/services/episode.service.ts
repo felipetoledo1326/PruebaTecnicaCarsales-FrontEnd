@@ -1,5 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Observable, catchError, map, of, tap, throwError } from 'rxjs';
 
@@ -54,7 +54,7 @@ export class EpisodeService {
         this.cache.set(cacheKey, response);
         return response;
       }),
-      catchError((err: any) => {
+      catchError((err: HttpErrorResponse) => {
         this.error.set('No se pudo establecer conexión con el multiverso. Intenta de nuevo.');
         this.episodes.set([]); 
         this.totalPages.set(0); 
